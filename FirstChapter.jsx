@@ -63,7 +63,13 @@ var group3 = ExportCh1.add("group", undefined, {name: "group3"});
 var tenPgs = group3.add("checkbox", undefined, undefined, {name: "tenPgs"}); 
     tenPgs.text = "Only Print 10 pages"; 
     tenPgs.onClick = function(){
-        pgEnd.enabled = false;
+        if(this.value == true) {
+          pgEnd.enabled = false;
+          pgEnd.refresh();
+        } else if(this.value == false) {
+          pgEnd.enabled = true;
+          pgEnd.refresh();
+        }
     }
 
 // GROUP4
